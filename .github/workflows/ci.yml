@@ -5,7 +5,8 @@ on:
   push:
     branches: [develop, main]
 jobs:
-  calidad:
+  app:
+    name: Tipos, pruebas unitarias y de aceptación
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,6 +17,7 @@ jobs:
       - run: npm ci
       - run: npx tsc -b
       - run: npm test
+      - run: npm run build          # la app compilada que usan las pruebas de aceptación
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
@@ -25,3 +27,13 @@ jobs:
           path: |
             reports/
             coverage/
+  base-de-datos:
+    name: Pruebas pgTAP de la base de datos
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: supabase/setup-cli@v1
+        with:
+          version: latest
+      - run: supabase db start
+      - run: supabase test db

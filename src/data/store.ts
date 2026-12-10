@@ -1,4 +1,5 @@
-// Repositorio local: persiste en localStorage (en producción se reemplaza por Supabase).
+// Repositorio: guarda en localStorage como caché y, si hay base de datos configurada, envía cada cambio a Supabase.
+import { enviarCambios, conNube } from "./nube";
 import { SECTORES, TRAMOS, PUNTOS, generarSerie, ESCENARIO_FUGA, type Sector, type Tramo, type LecturaSerie, type Pos } from "./gemelo";
 import { evaluarMNF, caudalMinimoNocturno, prioridadPorVolumen, tramosProbables, type Prioridad } from "../domain/alertas";
 import { perdidasRealesNocturnas } from "../domain/hidraulica";
@@ -100,7 +101,10 @@ export function guardar() {
 export function get(): Estado { return estado ?? cargar(); }
 export function suscribir(l: Listener) { listeners.add(l); return () => { listeners.delete(l); }; }
 
-export function actualizar(fn: (e: Estado) => void) { fn(get()); guardar(); }
+export function actualizar(fn: (e: Estado) => void) { fn(get()); guardar(); void enviarCambios(estado); }
+
+/** Reemplaza colecciones con lo descargado de la base de datos (sin reenviarlo). */
+export function fusionar(p: Partial<Estado>) { estado = { ...get(), ...p }; guardar(); }
 
 export function reiniciarDemo() { try { localStorage.removeItem(KEY); } catch { /* */ } estado = semilla(); guardar(); }
 
@@ -109,6 +113,8 @@ export function registrar(usuario: string, accion: string, detalle: string) {
 }
 
 export function nuevoId(prefijo: string, lista: { id: string }[]) {
+  // Con base de datos, cada cuadrilla ve solo sus registros: el hallazgo lleva un código único por tiempo.
+  if (conNube && prefijo === "HZ") return `HZ-${Date.now().toString(36).toUpperCase()}`;
   const n = Math.max(0, ...lista.map((x) => Number(x.id.replace(/\D/g, "")) || 0)) + 1;
   return `${prefijo}-${String(n).padStart(4, "0")}`;
 }

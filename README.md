@@ -36,3 +36,19 @@ npm run build        # versión de producción en dist/
 1. Cloudflare → Workers & Pages → Create → Pages → Connect to Git → elegir el repositorio.
 2. Framework preset: **Vite** · Build command: `npm run build` · Output directory: `dist` · Variable `NODE_VERSION=22`.
 
+<<<<<<< Updated upstream
+=======
+
+## Base de datos (Supabase)
+
+1. Crear un proyecto gratis en https://supabase.com (región São Paulo).
+2. En **SQL Editor**, ejecutar en orden `supabase/migrations/20261208000000_esquema.sql` y `supabase/seed.sql`.
+3. En **Authentication → Users → Add user**, crear con contraseña `Simpa2026!` y «Auto confirm»:
+   jefe@simpa.pe, operador@simpa.pe, cuadrilla@simpa.pe, cuadrilla2@simpa.pe y gerencia@simpa.pe.
+   Cada perfil y su rol se crean solos (tabla `perfiles`).
+4. Copiar `.env.example` como `.env.local` y pegar la **Project URL** y la **anon public key** (Settings → API).
+5. En Cloudflare Pages → Settings → Environment variables, agregar las mismas dos variables y volver a desplegar.
+
+Pruebas de la base: `supabase test db` (pgTAP, 19 pruebas). Prueba de carga: `k6 run -e SUPABASE_URL=... -e ANON_KEY=... tests/carga/ingesta.js`.
+API de ingesta: `POST {SUPABASE_URL}/rest/v1/rpc/ingestar_lectura` con `{"p_token","p_punto","p_ts","p_valor"}`.
+>>>>>>> Stashed changes

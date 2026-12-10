@@ -2,11 +2,11 @@
   "config": {
     "argv": [
       "/opt/node22/bin/node",
-      "/home/claude/pa3/app/simpa/node_modules/.bin/playwright",
+      "/home/claude/ef/simpa/node_modules/.bin/playwright",
       "test"
     ],
-    "configFile": "/home/claude/pa3/app/simpa/playwright.config.ts",
-    "rootDir": "/home/claude/pa3/app/simpa/tests/e2e",
+    "configFile": "/home/claude/ef/simpa/playwright.config.ts",
+    "rootDir": "/home/claude/ef/simpa/tests/e2e",
     "failOnFlakyTests": false,
     "forbidOnly": false,
     "fullyParallel": false,
@@ -22,7 +22,7 @@
     "preserveOutput": "always",
     "projects": [
       {
-        "outputDir": "/home/claude/pa3/app/simpa/test-results",
+        "outputDir": "/home/claude/ef/simpa/test-results",
         "repeatEach": 1,
         "retries": 0,
         "metadata": {
@@ -30,7 +30,7 @@
         },
         "id": "escritorio",
         "name": "escritorio",
-        "testDir": "/home/claude/pa3/app/simpa/tests/e2e",
+        "testDir": "/home/claude/ef/simpa/tests/e2e",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -98,18 +98,18 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 15252,
+                  "duration": 12523,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-22T20:45:13.363Z",
+                  "startTime": "2026-12-08T18:31:57.315Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
-                      "path": "/home/claude/pa3/app/simpa/test-results/calidad-CAL-01-Accesibilid-c6b10-allas-y-el-inicio-de-sesión-escritorio/test-finished-1.png"
+                      "path": "/home/claude/ef/simpa/test-results/calidad-CAL-01-Accesibilid-c6b10-allas-y-el-inicio-de-sesión-escritorio/test-finished-1.png"
                     }
                   ]
                 }
@@ -138,18 +138,18 @@
                   "workerIndex": 0,
                   "parallelIndex": 0,
                   "status": "passed",
-                  "duration": 42666,
+                  "duration": 42479,
                   "errors": [],
                   "stdout": [],
                   "stderr": [],
                   "retry": 0,
-                  "startTime": "2026-11-22T20:45:28.751Z",
+                  "startTime": "2026-12-08T18:32:09.951Z",
                   "annotations": [],
                   "attachments": [
                     {
                       "name": "screenshot",
                       "contentType": "image/png",
-                      "path": "/home/claude/pa3/app/simpa/test-results/calidad-CAL-02-Rendimiento-bcb84-ncia-carga-y-cálculo-anual--escritorio/test-finished-1.png"
+                      "path": "/home/claude/ef/simpa/test-results/calidad-CAL-02-Rendimiento-bcb84-ncia-carga-y-cálculo-anual--escritorio/test-finished-1.png"
                     }
                   ]
                 }
@@ -193,18 +193,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 775,
+                      "duration": 751,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:11.444Z",
+                      "startTime": "2026-12-08T18:32:52.448Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--ac197--del-sector-en-menos-de-3-s-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--ac197--del-sector-en-menos-de-3-s-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -233,18 +233,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 854,
+                      "duration": 615,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:12.239Z",
+                      "startTime": "2026-12-08T18:32:53.216Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--d7bc9-sactivar-capas-sin-recargar-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--d7bc9-sactivar-capas-sin-recargar-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -273,18 +273,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1065,
+                      "duration": 895,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:13.112Z",
+                      "startTime": "2026-12-08T18:32:53.847Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--43ce2-sultar-un-punto-de-medición-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu01_mapa-HU01-·-Ver-mapa--43ce2-sultar-un-punto-de-medición-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -330,18 +330,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 706,
+                      "duration": 600,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:14.208Z",
+                      "startTime": "2026-12-08T18:32:54.756Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu02_sectores-HU02-·-Gesti-41267-tación-válida-de-3-sectores-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu02_sectores-HU02-·-Gesti-41267-tación-válida-de-3-sectores-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -370,18 +370,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 645,
+                      "duration": 538,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:14.926Z",
+                      "startTime": "2026-12-08T18:32:55.374Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu02_sectores-HU02-·-Gesti-3f13d-la-fila-2-no-se-guarda-nada-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu02_sectores-HU02-·-Gesti-3f13d-la-fila-2-no-se-guarda-nada-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -410,18 +410,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 612,
+                      "duration": 523,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:15.592Z",
+                      "startTime": "2026-12-08T18:32:55.926Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu02_sectores-HU02-·-Gesti-c72f6--entrada-bloquea-el-balance-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu02_sectores-HU02-·-Gesti-c72f6--entrada-bloquea-el-balance-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -467,18 +467,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 660,
+                      "duration": 537,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:16.225Z",
+                      "startTime": "2026-12-08T18:32:56.465Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu04_telemetria-HU04-·-Rec-4d819-ida-por-API-201-origen-api--escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu04_telemetria-HU04-·-Rec-4d819-ida-por-API-201-origen-api--escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -507,18 +507,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 779,
+                      "duration": 560,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:16.901Z",
+                      "startTime": "2026-12-08T18:32:57.023Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu04_telemetria-HU04-·-Rec-b1e79-422-y-bitácora-de-rechazos--escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu04_telemetria-HU04-·-Rec-b1e79-422-y-bitácora-de-rechazos--escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -547,18 +547,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 621,
+                      "duration": 489,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:17.692Z",
+                      "startTime": "2026-12-08T18:32:57.595Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu04_telemetria-HU04-·-Rec-269f2--inválido-401-sin-registro--escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu04_telemetria-HU04-·-Rec-269f2--inválido-401-sin-registro--escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -587,18 +587,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 5446,
+                      "duration": 5310,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:18.334Z",
+                      "startTime": "2026-12-08T18:32:58.094Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu04_telemetria-HU04-·-Rec-0477f-ecturas-de-todos-los-puntos-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu04_telemetria-HU04-·-Rec-0477f-ecturas-de-todos-los-puntos-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -644,18 +644,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 548,
+                      "duration": 497,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:23.801Z",
+                      "startTime": "2026-12-08T18:33:03.418Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu21_sesion-HU21-·-Iniciar-2dd56-o-según-el-rol-del-operador-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu21_sesion-HU21-·-Iniciar-2dd56-o-según-el-rol-del-operador-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -684,18 +684,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 1562,
+                      "duration": 1405,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:24.363Z",
+                      "startTime": "2026-12-08T18:33:03.926Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu21_sesion-HU21-·-Iniciar-22442-oquean-el-acceso-15-minutos-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu21_sesion-HU21-·-Iniciar-22442-oquean-el-acceso-15-minutos-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -724,18 +724,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 449,
+                      "duration": 368,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:25.938Z",
+                      "startTime": "2026-12-08T18:33:05.341Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu21_sesion-HU21-·-Iniciar-63236-brir-la-gestión-de-usuarios-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu21_sesion-HU21-·-Iniciar-63236-brir-la-gestión-de-usuarios-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -764,18 +764,18 @@
                       "workerIndex": 0,
                       "parallelIndex": 0,
                       "status": "passed",
-                      "duration": 489,
+                      "duration": 376,
                       "errors": [],
                       "stdout": [],
                       "stderr": [],
                       "retry": 0,
-                      "startTime": "2026-11-22T20:46:26.404Z",
+                      "startTime": "2026-12-08T18:33:05.719Z",
                       "annotations": [],
                       "attachments": [
                         {
                           "name": "screenshot",
                           "contentType": "image/png",
-                          "path": "/home/claude/pa3/app/simpa/test-results/hu21_sesion-HU21-·-Iniciar-abe4d-las-órdenes-de-su-cuadrilla-escritorio/test-finished-1.png"
+                          "path": "/home/claude/ef/simpa/test-results/hu21_sesion-HU21-·-Iniciar-abe4d-las-órdenes-de-su-cuadrilla-escritorio/test-finished-1.png"
                         }
                       ]
                     }
@@ -795,8 +795,8 @@
   ],
   "errors": [],
   "stats": {
-    "startTime": "2026-11-22T20:45:12.686Z",
-    "duration": 74292.455,
+    "startTime": "2026-12-08T18:31:55.800Z",
+    "duration": 70384.368,
     "expected": 16,
     "skipped": 0,
     "unexpected": 0,

@@ -1,0 +1,25 @@
+supabase/tests/database/simpa.test.sql .. 
+1..19
+ok 1 - El perfil se crea con el rol asignado
+ok 2 - La cuadrilla queda asociada al perfil
+ok 3 - Más de 24 h restantes: verde
+ok 4 - 24 h restantes: ámbar
+ok 5 - 8 h restantes: ámbar
+ok 6 - Menos de 8 h restantes: rojo
+ok 7 - Sin horas restantes: vencida
+ok 8 - ANF del sector piloto = 39,31 %
+ok 9 - Sin facturación no hay balance
+ok 10 - Lectura válida: 201
+ok 11 - Lectura duplicada: 422
+ok 12 - Token inválido: 401
+ok 13 - Los rechazos quedan registrados
+ok 14 - Cada orden vence 48 h después de conocida la fuga
+ok 15 - Diámetro fuera de 50–1200 mm se rechaza
+ok 16 - La cuadrilla 1 solo ve OT-0140
+ok 17 - La cuadrilla no ve la bitácora
+ok 18 - La bitácora es inmutable
+ok 19 - Una orden no se cierra sin evidencia
+ok
+All tests successful.
+Files=1, Tests=19,  0 wallclock secs ( 0.02 usr  0.00 sys +  0.01 cusr  0.00 csys =  0.03 CPU)
+Result: PASS

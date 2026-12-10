@@ -1,3 +1,7 @@
+<<<<<<< Updated upstream
+=======
+import { conNube, ingestar } from "../data/nube";
+>>>>>>> Stashed changes
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Pagina, Grafico, useEstado, useVivo, nf, fh, hora, Campo, descargar, Kpi } from "../ui/comunes";
 import { serie, ultima, agregar, existe, registrarLatencia, simuladorPausado, pausarSimulador } from "../data/live";
@@ -30,8 +34,22 @@ export function Telemetria({ sesion }: { sesion: Sesion }) {
   // Consola de la API de ingesta (simula POST /ingest)
   const [api, setApi] = useState({ punto: "Q-SP01-ENT", token: TOKENS["Q-SP01-ENT"], valor: "24.8", ts: localISO(Date.now()) });
   const [resp, setResp] = useState<{ code: number; body: string } | null>(null);
+<<<<<<< Updated upstream
   const enviar = (ev: React.FormEvent) => {
     ev.preventDefault();
+=======
+  const enviar = async (ev: React.FormEvent) => {
+    ev.preventDefault();
+    if (conNube) { // API real: función ingestar_lectura en PostgreSQL (Supabase)
+      const ts = new Date(api.ts).getTime(); const valor = Number(api.valor);
+      const r = await ingestar(api.token, api.punto, ts, valor);
+      if (!r) return;
+      setResp({ code: r.estado, body: JSON.stringify(r) });
+      if (r.estado === 201) { const l = { punto: api.punto, ts, valor, origen: "api" as const }; agregar(l); actualizar((s) => { s.lecturasExtra.push(l); }); }
+      else actualizar((s) => { s.rechazos.unshift({ ts: Date.now(), punto: api.punto, motivo: `${r.estado} ${r.error ?? ""}` }); });
+      return;
+    }
+>>>>>>> Stashed changes
     const pt = PUNTOS.find((x) => x.id === api.punto);
     if (!api.token || TOKENS[api.punto] !== api.token) { setResp({ code: 401, body: JSON.stringify({ error: "token inválido o ausente" }) }); actualizar((s) => { s.rechazos.unshift({ ts: Date.now(), punto: api.punto, motivo: "401 token inválido" }); }); return; }
     const ts = new Date(api.ts).getTime();

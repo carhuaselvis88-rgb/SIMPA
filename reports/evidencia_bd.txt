@@ -1,0 +1,31 @@
+   id    |  cuadrilla  |   estado    |    vence    | lps 
+---------+-------------+-------------+-------------+-----
+ OT-0140 | Cuadrilla 1 | en atención | 08/12 20:30 | 
+ OT-0141 | Cuadrilla 2 | asignada    | 09/12 12:30 | 
+ OT-0142 |             | registrada  | 10/12 08:30 | 
+ OT-0143 | Cuadrilla 1 | cerrada     | 10/12 18:31 | 2.7
+(4 rows)
+
+   id    | orden_id |  metodo  |           tipo           
+---------+----------+----------+--------------------------
+ HZ-0001 | OT-0143  | acústico | Fuga en unión de tubería
+(1 row)
+
+  punto_id  | valor | origen | total 
+------------+-------+--------+-------
+ Q-SP01-ENT | 24.80 | api    |     1
+(1 row)
+
+ lecturas_k6 
+-------------
+        3049
+(1 row)
+
+      usuario       |       accion       |                      detalle                       
+--------------------+--------------------+----------------------------------------------------
+ jefe@simpa.pe      | crear orden        | OT-0143 origen ciudadano
+ jefe@simpa.pe      | asignar orden      | OT-0143: Cuadrilla 1
+ cuadrilla@simpa.pe | registrar hallazgo | HZ-0001 en OT-0143 (acústico)
+ cuadrilla@simpa.pe | cerrar orden       | OT-0143 dentro del plazo; 233.3 m³/día recuperados
+(4 rows)
+

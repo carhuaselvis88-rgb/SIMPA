@@ -1,7 +1,8 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { get, actualizar, registrar } from "../data/store";
+import { get, actualizar, registrar, fusionar } from "../data/store";
+import { conNube, entrarNube, salirNube, descargar, iniciarSincronizacion, detenerSincronizacion, escucharCambios, convertir } from "../data/nube";
 import { puedeVer, registrarIntento, estaBloqueado, hashClave, type Rol } from "../domain/seguridad";
-import { arrancarSimulador } from "../data/live";
+import { arrancarSimulador, agregar } from "../data/live";
 import { useEstado } from "./comunes";
 import * as P from "../pages";
 
@@ -36,9 +37,27 @@ function useRuta() {
 
 export function irA(ruta: string) { location.hash = "#/" + ruta; }
 
+async function abrirSesionNube(rol: Sesion["rol"]) {
+  fusionar(await descargar(rol));
+  iniciarSincronizacion(get());
+  const cerrar = escucharCambios((tabla, fila) => {
+    if (!fila || !fila.id) return;
+    const reemplazar = <T extends { id: string }>(lista: T[], x: T) => { const i = lista.findIndex((y) => y.id === x.id); if (i >= 0) lista[i] = x; else lista.unshift(x); };
+    const e = get();
+    if (tabla === "ordenes") reemplazar(e.ordenes, convertir.deOrden(fila));
+    else if (tabla === "alertas") reemplazar(e.alertas, convertir.deAlerta(fila));
+    else if (tabla === "hallazgos") reemplazar(e.hallazgos, convertir.deHallazgo(fila));
+    else if (tabla === "lecturas") { const l = convertir.deLectura(fila); if (!e.lecturasExtra.some((x) => x.punto === l.punto && x.ts === l.ts)) { e.lecturasExtra.push(l); agregar(l); } }
+    else return;
+    iniciarSincronizacion(e); fusionar({});
+  });
+  return cerrar;
+}
+
 export default function App() {
   const e = useEstado();
   const [sesion, setSesion] = useState<Sesion | null>(() => { try { return JSON.parse(sessionStorage.getItem("simpa:sesion") ?? "null"); } catch { return null; } });
+  useEffect(() => { if (conNube && sesion) { let c: (() => void) | undefined; abrirSesionNube(sesion.rol).then((f) => { c = f; }); return () => c?.(); } }, [sesion?.correo]); // eslint-disable-line
   const ruta = useRuta();
   const [online, setOnline] = useState(navigator.onLine);
   useEffect(() => { const on = () => setOnline(true), off = () => setOnline(false); addEventListener("online", on); addEventListener("offline", off); return () => { removeEventListener("online", on); removeEventListener("offline", off); }; }, []);
@@ -53,7 +72,7 @@ export default function App() {
   const permitido = actual && puedeVer(sesion.rol, actual.modulo);
   const destino = actual ? (permitido ? actual.comp(sesion) : <P.Denegado />) : null;
   if (!actual) { setTimeout(() => irA(visibles[0].ruta)); }
-  const salir = () => { registrar(sesion.correo, "cerrar sesión", "Fin de sesión"); sessionStorage.removeItem("simpa:sesion"); setSesion(null); irA("login"); };
+  const salir = async () => { registrar(sesion.correo, "cerrar sesión", "Fin de sesión"); await new Promise((r) => setTimeout(r, 300)); detenerSincronizacion(); await salirNube(); sessionStorage.removeItem("simpa:sesion"); setSesion(null); irA("login"); };
   const grupos = [...new Set(visibles.map((v) => v.grupo))];
 
   return (
@@ -88,8 +107,14 @@ function Login({ onEntrar }: { onEntrar: (s: Sesion) => void }) {
     const clave_ = correo.trim().toLowerCase();
     const int = e.intentos[clave_] ?? { fallidos: 0, bloqueadoHasta: null };
     if (estaBloqueado(int, ahora)) { setMsg(`Acceso bloqueado temporalmente por intentos fallidos. Intente nuevamente en ${Math.ceil((int.bloqueadoHasta! - ahora) / 60000)} min.`); return; }
-    const u = e.usuarios.find((x) => x.correo === clave_ && x.activo);
-    const ok = !!u && u.hash === (await hashClave(clave));
+    let u = e.usuarios.find((x) => x.correo === clave_ && x.activo);
+    let ok = false;
+    if (conNube) {
+      setMsg("Verificando…");
+      const r = await entrarNube(clave_, clave);
+      ok = typeof r !== "string";
+      if (typeof r !== "string") u = { id: r.correo, nombre: r.nombre, correo: r.correo, rol: r.rol, cuadrilla: r.cuadrilla, activo: true, hash: "" };
+    } else ok = !!u && u.hash === (await hashClave(clave));
     const nuevo = registrarIntento(int, ok, ahora);
     actualizar((s) => { s.intentos[clave_] = nuevo; });
     if (!ok) {
