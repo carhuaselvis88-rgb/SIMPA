@@ -37,8 +37,6 @@ npm run build        # versión de producción en dist/
 2. Framework preset: **Vite** · Build command: `npm run build` · Output directory: `dist` · Variable `NODE_VERSION=22`.
 
 
-=======
-
 ## Base de datos (Supabase)
 
 1. Crear un proyecto gratis en https://supabase.com (región São Paulo).
