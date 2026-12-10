@@ -49,4 +49,3 @@ npm run build        # versión de producción en dist/
 
 Pruebas de la base: `supabase test db` (pgTAP, 19 pruebas). Prueba de carga: `k6 run -e SUPABASE_URL=... -e ANON_KEY=... tests/carga/ingesta.js`.
 API de ingesta: `POST {SUPABASE_URL}/rest/v1/rpc/ingestar_lectura` con `{"p_token","p_punto","p_ts","p_valor"}`.
-
